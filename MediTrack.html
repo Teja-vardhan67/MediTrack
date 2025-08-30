@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediTrack - Health Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="MediTrack.css">
+</head>
+
+<body>
+    <audio id="alarmSound" preload="auto">
+  <source src="alarm.mp3" type="audio/mpeg">
+</audio>
+
+    <div class="alarm-notification" id="alarmNotification">
+        <i class="fas fa-bell"></i> Medicine Time!
+    </div>
+
+    <div class="header">
+        <h1>MediTrack</h1>
+        <p>Your Modern Health Companion</p>
+    </div>
+
+    <div id="audio-permission" style="display: none;">
+        <p>Enable sound for medication reminders?</p>
+        <button class="app-button" onclick="initAudio()">Yes, Enable Sound</button>
+    </div>
+
+   <div class="navbar">
+    <button class="nav-btn active" onclick="showPage('home')">🏠 Home</button>
+    <button class="nav-btn" onclick="showPage('about')">ℹ️ About</button>
+    
+    <button class="nav-btn" onclick="stopAlarm()">🔇 Stop Alarm</button>
+</div>
+
+    <div id="home" class="page active">
+        <div class="content-grid">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-plus-square"></i>
+                    <h2>Medication Setup</h2>
+                </div>
+                <div id="medications"></div>
+                <button class="app-button" onclick="addMedication()">➕ Add Medication</button>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><i class="fas fa-clipboard-list"></i>
+                    <h2>Medication List</h2>
+                </div>
+                <div id="medicationList"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><i class="fas fa-pills"></i>
+                    <h2>Medicine Reordering</h2>
+                </div>
+                <input type="text" id="medicineName" placeholder="Medicine name" required>
+                <input type="number" id="quantity" placeholder="Quantity" required>
+                <select id="pharmacy">
+                    <option>Pharmacy A</option>
+                    <option>Pharmacy B</option>
+                    <option>Pharmacy C</option>
+                </select>
+                <button class="app-button" onclick="orderMedicine()">🛒 Order</button>
+                <div id="orderHistory"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><i class="fas fa-calendar-check"></i>
+                    <h2>Doctor Appointments</h2>
+                </div>
+                <input type="text" id="patientName" placeholder="Your name" required>
+                <input type="date" id="appointmentDate" required>
+                <input type="time" id="appointmentTime" required>
+                <select id="doctor">
+                    <option>Dr. Smith - General Physician</option>
+                    <option>Dr. Johnson - Cardiologist</option>
+                </select>
+                <button class="app-button" onclick="bookAppointment()">📅 Book</button>
+                <div id="appointmentHistory"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="about" class="page">
+        <div class="card">
+            <div class="card-header"><i class="fas fa-info-circle"></i>
+                <h2>About MediTrack</h2>
+            </div>
+            <p>MediTrack is a modern solution to help you manage your health effortlessly.</p>
+            <ul style="text-align: left; list-style-type: none; padding-left: 0;">
+                <li style="margin-bottom: 10px;">✔️ Medication reminders</li>
+                <li style="margin-bottom: 10px;">✔️ Prescription tracking & reordering</li>
+                <li style="margin-bottom: 10px;">✔️ Medical appointment scheduling</li>
+            </ul>
+        </div>
+    </div>
+    <script src="MediTrack.js"></script>
+</body>
+
+</html>
